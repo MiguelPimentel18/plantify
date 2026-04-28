@@ -1,0 +1,57 @@
+generator client {
+  provider             = "prisma-client-py"
+  interface            = "asyncio"
+  recursive_type_depth = 5
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Plant {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  description String?
+  diseases    Disease[]
+  createdAt   DateTime  @default(now())
+}
+
+model Disease {
+  id          String      @id @default(cuid())
+  plantId     String
+  plant       Plant       @relation(fields: [plantId], references: [id])
+  classLabel  String      @unique
+  name        String
+  description String?
+  imageUrl    String?
+  treatment   String?
+  severity    Severity    @default(MEDIUM)
+  featured    Boolean     @default(false)
+  detections  Detection[]
+  createdAt   DateTime    @default(now())
+}
+
+model Device {
+  id         String      @id @default(cuid())
+  deviceId   String      @unique
+  detections Detection[]
+  createdAt  DateTime    @default(now())
+}
+
+model Detection {
+  id         String   @id @default(cuid())
+  deviceId   String
+  device     Device   @relation(fields: [deviceId], references: [id])
+  diseaseId  String
+  disease    Disease  @relation(fields: [diseaseId], references: [id])
+  imageUrl   String
+  confidence Float
+  detectedAt DateTime @default(now())
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+}

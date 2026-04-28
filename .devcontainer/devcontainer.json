@@ -1,0 +1,22 @@
+{
+  "name": "Plant Disease API",
+  "dockerFile": "../Dockerfile",
+  "forwardPorts": [8000],
+  "postCreateCommand": "pip install -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "files.exclude": {
+          "**/__pycache__": true,
+          "**/*.pyc": true
+        },
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.analysis.autoImportCompletions": true
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.pylance"
+      ]
+    }
+  }
+}

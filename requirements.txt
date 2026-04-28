@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+tensorflow
+pillow
+numpy
+python-multipart
+prisma==0.15.0
+pydantic-settings
+imagekitio
